@@ -1,0 +1,9 @@
+# DeepSea Detectives v3 (Roboflow, CC BY 4.0):
+# https://universe.roboflow.com/rahul-sivesh-tywbb/deepsea-detectives-qpnel/dataset/3
+# Valid and test splits are included; download the train split (YOLOv8 format) into data/v3/train/ to train.
+path: .
+train: train/images
+val: valid/images
+test: test/images
+nc: 3
+names: ['0', 'Phytoplankton', 'Zooplankton']   # class '0' is an unused placeholder from the Roboflow export
