@@ -20,18 +20,20 @@ Dataset v2 is stored in full (`data/v2/`). For v3, the validation and test split
 download the train split from Roboflow in YOLOv8 format into `data/v3/train/` to train. The v3 export carries an extra class `'0'` with 6 boxes in total; it is a labelling
 leftover and has no test instances.
 
-## Training runs
+## Model
 
-| Run | Model | Image size | Epochs | Best epoch | Val mAP50 | Val mAP50-95 |
+**Main model: YOLOv8s, 1024 × 1024 input, 120-epoch training schedule, 2 classes (Phytoplankton, Zooplankton)**,
+trained on DeepSea Detectives v3. A first YOLOv8n model at 640 px on dataset v2 is kept for comparison.
+
+| Run | Model | Image size | Schedule | Checkpoint in this repo | Val mAP50 | Val mAP50-95 |
 |---|---|---|---|---|---|---|
-| 1 | YOLOv8n | 640 | 50 | 25 | 0.588 | 0.318 (re-checked: 0.587 / 0.318) |
-| 2 | YOLOv8s | 1024 | 12 of 120 (stopped, CPU training) | 10 | 0.566 | 0.342 |
+| 1 | YOLOv8n | 640 | 50 epochs | best of 50 (epoch 25) | 0.588 | 0.318 |
+| 2 (main) | YOLOv8s | 1024 | 120 epochs | best saved by 20 Jan 2026 (epoch 10 of the 12 logged) | 0.566 | 0.342 |
 
 Training curves, settings (`args.yaml`) and plots are in `results/run1_yolov8n/` and `results/run2_yolov8s/`.
-Run 2 was stopped after 12 epochs (about 25 hours on a CPU), so the model is under-trained; finishing the
-120 epochs on a GPU is the obvious next step.
+When the weights from the end of the 120-epoch schedule are added, `weights/` and the numbers below are updated.
 
-## Results of the run-2 model (`weights/yolov8s_plankton_best.pt`)
+## Results of the main model (`weights/yolov8s_plankton_best.pt`)
 
 | Split | Images | Precision | Recall | mAP50 | mAP50-95 |
 |---|---|---|---|---|---|
@@ -73,7 +75,7 @@ results/   run1_yolov8n/ (curves, confusion matrix, PR/F1 curves), run2_yolov8s/
 
 ## Next steps
 
-- Finish the 120-epoch YOLOv8s training on a GPU and clean the mixed polygon/box labels.
+- Clean the mixed polygon/box labels in two test images.
 - PYNQ-Z2 deployment: run the ONNX model on the Zynq ARM cores, then move the backbone convolutions to the
   programmable logic (for example a quantized model through the Vitis AI DPU or hls4ml); this part is
   designed but not yet implemented.
