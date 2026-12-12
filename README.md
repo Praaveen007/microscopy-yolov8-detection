@@ -71,14 +71,15 @@ scripts/   train.py, evaluate.py, export_onnx.py, infer_onnx.py, compare_onnx_py
 data/      v2/ (complete dataset of run 1), v3/ (validation and test splits of run 2, data.yaml)
 results/   run1_yolov8n/ (curves, confusion matrix, PR/F1 curves), run2_yolov8s/ (curves, metrics),
            samples/ (annotated test images), ONNX Runtime and comparison logs
+pynq/      PYNQ-Z2 bring-up: ONNX Runtime install and on-board inference notebooks, board test image
 ```
 
 ## Next steps
 
 - Clean the mixed polygon/box labels in two test images.
-- PYNQ-Z2 deployment: run the ONNX model on the Zynq ARM cores, then move the backbone convolutions to the
-  programmable logic (for example a quantized model through the Vitis AI DPU or hls4ml); this part is
-  designed but not yet implemented.
+- PYNQ-Z2 deployment: ONNX Runtime 1.10.0 is installed and working on the Zynq ARM cores, and a first on-board
+  inference notebook is in [`pynq/`](pynq). Next: measure on-board latency, then move the backbone convolutions to
+  the programmable logic (for example a quantized model through hls4ml or an HLS conv engine).
 - Web interface (Flask) for uploading microscope images and returning counts.
 
 ## Team
